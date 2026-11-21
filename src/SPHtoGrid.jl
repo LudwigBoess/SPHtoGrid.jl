@@ -91,6 +91,11 @@ include("effects/mass_density.jl")
 
 # functions for existing images 
 include("image_functions/radio_beam.jl")
+include("image_functions/fourier_filter.jl")
+include("image_functions/missing_baselines.jl")
+include("image_functions/synchrotron_slope.jl")
+include("image_functions/mock_observation.jl")
+include("image_functions/radio_telescopes.jl")
 include("image_functions/stokes_parameters.jl")
 include("image_functions/synchrotron_luminosity.jl")
 include("image_functions/surface_brightness.jl")
@@ -151,6 +156,15 @@ export mappingParameters,                         # parameters for SPH mapping
     # image functions
     beam_in_kpc,
     convert_Pnu_map_to_mJy_beam,
+    synchrotron_SB_to_mJy_beam,
+    synchrotron_slope,
+    write_synchrotron_slope_image,
+    missing_baseline_filter,
+    missing_baseline_contribution,
+    RadioTelescope,
+    mock_radio_observation,
+    write_mock_radio_observation,
+    radio_telescope_presets,
     polarisation_fraction,
     polarisation_angle,
     surface_brightness_to_luminosity,
