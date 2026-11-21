@@ -639,6 +639,8 @@ addprocs(2)
         @test bin_q2 == [50.0, 30.0]
     end
 
+    include("image_functions.jl")
+
     @testset "FITS io" begin
 
         # sedov reference snapshot
@@ -875,6 +877,8 @@ addprocs(2)
             # check if the maximum density error is within 20% of the Gadget density
             @test maximum(L1) < 0.2
         end
+
+        include("mass_density.jl")
 
         @testset "Faraday Rotation" begin 
             @test rotation_measure(1.0, 1.0) ≈ SPHtoGrid.faraday_prefac * 1.e4
