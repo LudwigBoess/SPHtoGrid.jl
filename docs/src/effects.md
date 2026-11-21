@@ -278,7 +278,53 @@ surface_brightness_to_luminosity
 synchrotron_SB_to_luminosity
 total_synch_luminosity_from_SB
 beam_in_kpc
+SPHtoGrid.beam_solid_angle
 convert_Pnu_map_to_mJy_beam
+synchrotron_SB_to_mJy_beam
 polarisation_fraction
 polarisation_angle
+```
+
+### Spectral index maps
+
+```@docs
+synchrotron_slope
+write_synchrotron_slope_image
+```
+
+### Missing baselines
+
+Interferometers are insensitive to scales larger than the maximum recoverable scale ``θ_\mathrm{MRS} ≈ 0.6 λ / D_\mathrm{min}``
+set by the shortest baseline ``D_\mathrm{min}``.
+
+```@docs
+SPHtoGrid.largest_angular_scale
+missing_baseline_filter
+missing_baseline_contribution
+SPHtoGrid.gaussian_smooth
+```
+
+### Mock radio observations
+
+`mock_radio_observation` converts a synchrotron surface brightness map in ``erg/s/Hz/cm^2``, mapped at the rest-frame frequency 
+``ν_\mathrm{obs}(1+z)``, to a mock interferometric image in ``mJy/beam``: Gaussian restoring beam, missing short baselines 
+and correlated thermal noise. Presets for LOFAR, MeerKAT and SKA (e.g. `SPHtoGrid.LOFAR_HBA_Coma`) are collected in `radio_telescope_presets`.
+The map has to resolve the restoring beam with at least three pixels per FWHM; `SPHtoGrid.beam_pixel_size` gives the 
+corresponding `pixelSideLength` for the mapping.
+
+```julia
+using SPHtoGrid, Cosmology, Random
+
+c = cosmology(h=0.6777, OmegaM=0.307)
+pixelSideLength = SPHtoGrid.beam_pixel_size(SPHtoGrid.LOFAR_HBA_Coma, c, 0.0231)   # physical kpc, use for mappingParameters
+
+image, par, snap, units = read_fits_image("coma_074.synch_Inu_144MHz_Bsim.xz.fits")
+mock = mock_radio_observation(image, par, SPHtoGrid.LOFAR_HBA_Coma, c, 0.0231, rng=Xoshiro(42))
+```
+
+```@docs
+RadioTelescope
+SPHtoGrid.beam_pixel_size
+mock_radio_observation
+write_mock_radio_observation
 ```
