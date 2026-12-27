@@ -581,6 +581,13 @@ addprocs(2)
                 @test analytic_synchrotron([2.e-20], [5.0e-6], [3.0], dsa_model=1, polarisation=true)[1] ≈ 4.784316234516861e-51
             end
 
+            @testset "Default spectrum is set per particle" begin
+                P, B, Mach = fill(2.e-20, 3), fill(5.0e-6, 3), [3.0, 5.0, 2.0]
+                single = [analytic_synchrotron(P[i:i], B[i:i], Mach[i:i])[1] for i in 1:3]
+                @test analytic_synchrotron(P, B, Mach) ≈ single
+                @test analytic_synchrotron(P, B, reverse(Mach)) ≈ reverse(single)
+            end
+
             @testset "Ginzburg & Syrovatskii (1965)" begin
                 @test analytic_synchrotron_GS([1.e-28], [5.0e-6], [1.0e8], [3.0], dsa_model=1)[1] ≈ 1.1397808537425788e-54
                 @test analytic_synchrotron_GS([1.e-28], [5.0e-6], [1.0e8], [3.0], [π / 4], dsa_model=1)[1] ≈ 5.698904268712894e-55
